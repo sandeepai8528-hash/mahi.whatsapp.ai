@@ -1,0 +1,3 @@
+<resources>
+    <style name="Theme.Maya.AppCompat" parent="Theme.AppCompat.DayNight.NoActionBar" />
+</resources>
