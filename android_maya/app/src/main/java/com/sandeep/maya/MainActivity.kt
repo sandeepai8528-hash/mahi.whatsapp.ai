@@ -165,4 +165,22 @@ class MainActivity : AppCompatActivity() {
             }
         }
     }
+
+    private fun hasMicPermission(): Boolean =
+        androidx.core.content.ContextCompat.checkSelfPermission(
+            this, android.Manifest.permission.RECORD_AUDIO
+        ) == android.content.pm.PackageManager.PERMISSION_GRANTED
+
+    private fun isNotificationListenerEnabled(): Boolean {
+        val enabled = android.provider.Settings.Secure.getString(
+            contentResolver, "enabled_notification_listeners"
+        ).orEmpty()
+        val full = android.content.ComponentName(this, MayaWaListener::class.java).flattenToString()
+        val short = android.content.ComponentName(this, MayaWaListener::class.java).flattenToShortString()
+        return enabled.split(":").any { it.equals(full, true) || it.equals(short, true) }
+    }
+
+    private fun openNotificationAccessSettings() {
+        startActivity(android.content.Intent(android.provider.Settings.ACTION_NOTIFICATION_LISTENER_SETTINGS))
+    }
 }
