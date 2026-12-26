@@ -1,0 +1,31 @@
+name: Build Maya APK
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [ main ]
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+      - name: Build Debug APK
+        run: |
+          if [ -f android_maya/gradlew ]; then
+            cd android_maya
+            chmod +x gradlew
+            ./gradlew assembleDebug
+          else
+            ls -la android_maya
+            exit 1
+          fi
+      - uses: actions/upload-artifact@v4
+        with:
+          name: maya-debug-apk
+          path: android_maya/app/build/outputs/apk/debug/*.apk
+          
